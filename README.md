@@ -27,13 +27,36 @@ Navegador / curl
 
 Flask, gunicorn, PostgreSQL, Redis, Nginx, Docker Compose
 
+## Desarrollo vs producción
+Considerar que el modo desarrollo utiliza los archivos compose.override.yaml + compose.yaml (Compose combina automaticamente), en produccion usa solo compose.yaml
+
+| | Desarrollo | Producción |
+|---|---|---|
+| Comando | `docker compose up -d` | `docker compose -f compose.yaml up -d --build` |
+| Código | Montado desde la carpeta local (bind mount) | Copiado dentro de la imagen |
+| Servidor | flask | gunicorn |
+| Recarga al editar | se actualiza solo | no, hay que reconstruir |
+| Puerto de PostgreSQL | 127.0.0.1:5432 (solo local) | ninguno |
+
+- En produccion, el codigo vive dentro de la imagen para que sea inmutable y se pueda replicar en cualquier entorno.
+- La base de datos no se expone en producción porque en el se almacenan información personal y confidencial de los usuarios, clientes, etc.
+
 ## Cómo ejecutarlo
 
+En produccion:
 ```bash
 git clone https://github.com/crisanampa/docker-flask-stack.git
 cd docker-flask-stack
 cp .env.example .env
-docker compose up -d --build
+docker compose -f compose.yaml up -d --build
+```
+
+En desarrollo:
+```bash
+git clone https://github.com/crisanampa/docker-flask-stack.git
+cd docker-flask-stack
+cp .env.example .env
+docker compose up -d
 ```
 
 ## Uso
