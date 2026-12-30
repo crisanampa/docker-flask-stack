@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v6
+      
+      - name: Revisar Dockerfile con hadolint
+        run: docker run --rm hadolint/hadolint:v2.15.1 < Dockerfile
+      
+      - name: Contruir la images
+        run: docker build -t notas-app:${{ github.sha }} .
