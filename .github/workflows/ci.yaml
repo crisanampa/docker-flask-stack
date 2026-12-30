@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v6
       
       - name: Revisar Dockerfile con hadolint
-        run: docker run --rm hadolint/hadolint:v2.15.1 < Dockerfile
+        run: docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
       
       - name: Contruir la images
         run: docker build -t notas-app:${{ github.sha }} .
