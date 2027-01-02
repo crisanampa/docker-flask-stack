@@ -19,7 +19,7 @@ jobs:
         run: docker build -t notas-app:${{ github.sha }} .
 
       - name: Escanear con Trivy
-        uses: aquasecurit/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: notas-app:${{ github.sha }}
           severity: HIGH, CRITICAL
