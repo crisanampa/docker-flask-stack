@@ -3,4 +3,4 @@
 # En la imagen realmente no se encuentra el codigo vulnerable package_index.py
 # Esto se obtiene mediante find y/o grep de "package_index.py"
 # Verificado con find y grep el 2026-12-28.
-#CVE-2025-47273 exp:2027-04-30
+CVE-2025-47273 exp:2027-04-30
